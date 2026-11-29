@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { AppProviders } from "@/components/providers/AppProviders";
 import "./globals.css";
 
@@ -38,6 +39,16 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       </head>
       <body suppressHydrationWarning>
         <AppProviders>{children}</AppProviders>
+        {/* Saudi Business Center e-commerce verification seal */}
+        <div
+          className="sbc-verify-seal"
+          data-token="SzY0RTNLVGIrM05CNDluRm5QekFlZz09"
+          data-position="bottom-left"
+        ></div>
+        <Script
+          src="https://eauthenticate.saudibusiness.gov.sa/EAuthSealApi/seal.js"
+          strategy="afterInteractive"
+        />
       </body>
     </html>
   );
