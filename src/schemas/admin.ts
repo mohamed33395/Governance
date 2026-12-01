@@ -41,6 +41,10 @@ export const consultantSchema = z.object({
 });
 export type ConsultantValues = z.input<typeof consultantSchema>;
 
+// CON-21 — admin sets/resets a consultant's login password.
+export const consultantPasswordSchema = z.object({ password });
+export type ConsultantPasswordValues = z.infer<typeof consultantPasswordSchema>;
+
 // SET-02 — platform settings (all keys optional on the wire, the form sends both)
 export const settingsSchema = z.object({
   platform_fee_percent: z.coerce.number().min(0, 'invalidNumber').max(100, 'invalidNumber'),

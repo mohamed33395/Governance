@@ -54,6 +54,14 @@ export interface Trainee {
   created_at: string;
 }
 
+// GET /admin/training/candidates — an active consultant that can be sent
+// back to the training stage (plain array, not paginated).
+export interface TrainingCandidate {
+  id: ID; name: string; email: string;
+  specialization: string | null;
+  avatar_url: string | null; avatar_thumb_url: string | null;
+}
+
 export interface PublicConsultant {
   id: ID; name: string; title: string | null; specialization: string | null; bio: string | null;
   avatar_url: string | null; avatar_thumb_url: string | null; working_days: number[];
