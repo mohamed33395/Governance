@@ -9,10 +9,16 @@ import { api } from '@/lib/api';
 import { isApiError } from '@/lib/errors';
 import { applyValidationErrors } from '@/lib/form-errors';
 import { appendFormData } from '@/lib/form-data';
+import { downloadCredentialsPDF, generateRandomPassword } from '@/lib/credentials';
 import { usePermissions } from '@/lib/permissions';
 import { useI18n } from '@/lib/i18n/i18n-context';
 import { usePublicMeta } from '@/lib/meta';
-import { consultantSchema, type ConsultantValues } from '@/schemas/admin';
+import {
+  consultantSchema,
+  consultantPasswordSchema,
+  type ConsultantPasswordValues,
+  type ConsultantValues,
+} from '@/schemas/admin';
 import {
   AvailabilityEditor,
   daysFromApi,
@@ -28,6 +34,7 @@ import {
   Avatar,
   Button,
   ConfirmDialog,
+  CopyButton,
   EmptyState,
   ErrorState,
   FileDrop,
@@ -75,6 +82,7 @@ function ConsultantsInner() {
   const [deleting, setDeleting] = useState<Consultant | null>(null);
   const [toggling, setToggling] = useState<Consultant | null>(null);
   const [tab, setTab] = useState<'live' | 'drafts'>('live');
+  const [passwordFor, setPasswordFor] = useState<Consultant | null>(null);
 
   const query = useQuery({
     queryKey: ['admin', 'consultants', { search, activeFilter, specialization, page }],
@@ -297,6 +305,15 @@ function ConsultantsInner() {
                         label: t('common.view'),
                         onClick: () => router.push(`/admin/consultants/${c.id}`),
                       },
+                      ...(can('update-consultants')
+                        ? [
+                            {
+                              key: 'password',
+                              label: t('consultants.setPassword'),
+                              onClick: () => setPasswordFor(c),
+                            },
+                          ]
+                        : []),
                       ...(can('delete-consultants')
                         ? [
                             {
@@ -370,6 +387,10 @@ function ConsultantsInner() {
         />
       ) : (
         liveSection
+      )}
+
+      {passwordFor && (
+        <ConsultantPasswordModal consultant={passwordFor} onClose={() => setPasswordFor(null)} />
       )}
 
       {creating && (
@@ -506,6 +527,116 @@ function ConsultantCreateModal({ onClose, onSaved }: { onClose: () => void; onSa
           <AvailabilityEditor value={days} onChange={setDays} errors={availErrors} />
         </div>
       </form>
+    </Modal>
+  );
+}
+
+
+// ---------- set/reset password (CON-21): eye toggle is built into the password Input ----------
+function ConsultantPasswordModal({ consultant, onClose }: { consultant: Consultant; onClose: () => void }) {
+  const { t } = useI18n();
+  const toast = useToast();
+  const [issuedPassword, setIssuedPassword] = useState<string | null>(null);
+
+  const {
+    register,
+    handleSubmit,
+    setValue,
+    setError,
+    formState: { errors, isSubmitting },
+  } = useForm<ConsultantPasswordValues>({
+    resolver: zodResolver(consultantPasswordSchema),
+    defaultValues: { password: '' },
+  });
+
+  const onSubmit = handleSubmit(async (values) => {
+    try {
+      await api.patch(`/admin/consultants/${consultant.id}/password`, { password: values.password });
+      setIssuedPassword(values.password);
+      toast.success(t('consultants.passwordSaved'));
+    } catch (e) {
+      if (isApiError(e) && e.code === 'VALIDATION_ERROR') applyValidationErrors(setError, e);
+      else if (isApiError(e)) toast.error(e.message);
+    }
+  });
+
+  const err = (key?: string) => (key ? t(key) : undefined);
+
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={`${t('consultants.setPassword')} — ${consultant.name}`}
+      size="sm"
+      footer={
+        issuedPassword === null ? (
+          <>
+            <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>
+              {t('common.cancel')}
+            </Button>
+            <Button onClick={onSubmit} loading={isSubmitting}>
+              {t('common.save')}
+            </Button>
+          </>
+        ) : (
+          <>
+            <Button
+              variant="outline"
+              onClick={() => downloadCredentialsPDF(consultant.name, consultant.email, issuedPassword)}
+            >
+              {t('training.downloadCredentials')}
+            </Button>
+            <Button variant="ghost" onClick={onClose}>
+              {t('common.close')}
+            </Button>
+          </>
+        )
+      }
+    >
+      {issuedPassword === null ? (
+        <form onSubmit={onSubmit} noValidate className="space-y-4">
+          <Input label={t('training.emailLabel')} dir="ltr" value={consultant.email} readOnly />
+          <Input
+            label={t('training.passwordLabel')}
+            type="password"
+            dir="ltr"
+            autoComplete="new-password"
+            hint={t('users.passwordHint')}
+            error={err(errors.password?.message)}
+            {...register('password')}
+          />
+          <Button
+            type="button"
+            variant="outline"
+            size="sm"
+            onClick={() => setValue('password', generateRandomPassword(), { shouldValidate: true })}
+          >
+            {t('training.generatePassword')}
+          </Button>
+        </form>
+      ) : (
+        <div className="space-y-4">
+          <p className="text-sm text-green-700 font-medium">{t('consultants.passwordReady')}</p>
+          <div>
+            <label className="block text-sm font-medium mb-1">{t('training.emailLabel')}</label>
+            <div className="flex items-center gap-2">
+              <code dir="ltr" className="flex-1 text-sm bg-muted/30 px-3 py-2 rounded-lg">
+                {consultant.email}
+              </code>
+              <CopyButton text={consultant.email} />
+            </div>
+          </div>
+          <div>
+            <label className="block text-sm font-medium mb-1">{t('training.passwordLabel')}</label>
+            <div className="flex items-center gap-2">
+              <code dir="ltr" className="flex-1 text-sm bg-muted/30 px-3 py-2 rounded-lg">
+                {issuedPassword}
+              </code>
+              <CopyButton text={issuedPassword} />
+            </div>
+          </div>
+        </div>
+      )}
     </Modal>
   );
 }

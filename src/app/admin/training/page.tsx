@@ -2,13 +2,13 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { jsPDF } from 'jspdf';
 import { useMutation, useQuery, useQueryClient } from '@tanstack/react-query';
 import { useForm } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { api } from '@/lib/api';
 import { isApiError } from '@/lib/errors';
 import { applyValidationErrors } from '@/lib/form-errors';
+import { downloadCredentialsPDF, generateRandomPassword } from '@/lib/credentials';
 import { useI18n } from '@/lib/i18n/i18n-context';
 import { usePermissions } from '@/lib/permissions';
 import { RequirePermission } from '@/components/admin/RequirePermission';
@@ -17,11 +17,13 @@ import {
   Avatar,
   Badge,
   Button,
+  ConfirmDialog,
   CopyButton,
   EmptyState,
   ErrorState,
   Input,
   LogoLoader,
+  Modal,
   Pagination,
   SearchInput,
   Table,
@@ -29,7 +31,7 @@ import {
   useToast,
 } from '@/components/ui';
 import { trainingSessionSchema, type TrainingSessionValues } from '@/schemas/training';
-import type { Paginated, Trainee, TrainingSession } from '@/types/api';
+import type { Paginated, Trainee, TrainingCandidate, TrainingSession } from '@/types/api';
 
 export default function TrainingPage() {
   return (
@@ -53,6 +55,7 @@ function TrainingInner() {
   const [scheduling, setScheduling] = useState<Trainee | null>(null);
   const [promoting, setPromoting] = useState<Trainee | null>(null);
   const [deleting, setDeleting] = useState<{ traineeId: number; session: TrainingSession } | null>(null);
+  const [returnOpen, setReturnOpen] = useState(false);
 
   const query = useQuery({
     queryKey: ['admin', 'training', { search, page }],
@@ -113,6 +116,11 @@ function TrainingInner() {
           }}
           className="flex-1 min-w-[220px]"
         />
+        {can('manage-training') && (
+          <Button variant="outline" onClick={() => setReturnOpen(true)}>
+            {t('training.returnConsultant')}
+          </Button>
+        )}
       </FilterPanel>
 
       {query.isLoading ? (
@@ -253,6 +261,11 @@ function TrainingInner() {
       {/* Schedule form */}
       {scheduling && <ScheduleModal trainee={scheduling} onClose={() => setScheduling(null)} onSaved={invalidate} />}
 
+      {/* Return an approved consultant to training */}
+      {returnOpen && (
+        <ReturnToTrainingModal onClose={() => setReturnOpen(false)} onReturned={invalidate} />
+      )}
+
       {/* Promote with password */}
       {promoting && (
         <PromoteModal
@@ -370,53 +383,86 @@ function ScheduleModal({
   );
 }
 
-function generateRandomPassword(): string {
-  const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789';
-  let pwd = '';
-  for (let i = 0; i < 12; i++) pwd += chars[Math.floor(Math.random() * chars.length)];
-  return pwd + '1A';
-}
+function ReturnToTrainingModal({ onClose, onReturned }: { onClose: () => void; onReturned: () => void }) {
+  const { t } = useI18n();
+  const toast = useToast();
+  const [search, setSearch] = useState('');
+  const [confirming, setConfirming] = useState<TrainingCandidate | null>(null);
 
-function downloadCredentialsPDF(name: string, email: string, password: string) {
-  const doc = new jsPDF();
-  const pageW = doc.internal.pageSize.getWidth();
+  const candidatesQuery = useQuery({
+    queryKey: ['admin', 'training', 'candidates', { search }],
+    queryFn: () =>
+      api
+        .get('/admin/training/candidates', { params: { search: search || undefined } })
+        .then((r) => r.data.data as TrainingCandidate[]),
+  });
+  const candidates = candidatesQuery.data;
 
-  // Header bar
-  doc.setFillColor(26, 65, 46);
-  doc.rect(0, 0, pageW, 40, 'F');
-  doc.setTextColor(255, 255, 255);
-  doc.setFontSize(18);
-  doc.setFont('helvetica', 'bold');
-  doc.text('GCMC', pageW / 2, 18, { align: 'center' });
-  doc.setFontSize(11);
-  doc.setFont('helvetica', 'normal');
-  doc.text('Consultant Account Credentials', pageW / 2, 28, { align: 'center' });
+  const sendBack = useMutation({
+    mutationFn: (id: number) => api.post(`/admin/training/${id}/return`),
+    onSuccess: () => {
+      toast.success(t('training.returnSuccess'));
+      onReturned();
+      onClose();
+    },
+    onError: (e) => {
+      if (isApiError(e)) toast.error(e.message);
+      setConfirming(null);
+    },
+  });
 
-  // Body
-  doc.setTextColor(40, 40, 40);
-  let y = 60;
-  doc.setFontSize(13);
-  doc.setFont('helvetica', 'bold');
-  doc.text('Consultant Account Details', 20, y);
-  y += 12;
+  return (
+    <Modal
+      open
+      onClose={onClose}
+      title={t('training.returnTitle')}
+      size="lg"
+      footer={
+        <Button variant="ghost" onClick={onClose}>
+          {t('common.cancel')}
+        </Button>
+      }
+    >
+      <p className="text-sm text-muted mb-4">{t('training.returnHint')}</p>
+      <SearchInput value={search} onChange={setSearch} className="mb-4 w-full" />
+      {candidatesQuery.isLoading ? (
+        <LogoLoader />
+      ) : candidatesQuery.isError || !candidates ? (
+        <ErrorState onRetry={() => candidatesQuery.refetch()} />
+      ) : candidates.length === 0 ? (
+        <p className="text-sm text-muted py-4">{t('training.noCandidates')}</p>
+      ) : (
+        <div className="space-y-2 max-h-[340px] overflow-y-auto">
+          {candidates.map((c) => (
+            <div key={c.id} className="ui-card p-3 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-3 min-w-0">
+                <Avatar src={c.avatar_thumb_url ?? c.avatar_url} name={c.name} size="sm" />
+                <div className="min-w-0">
+                  <div className="font-semibold truncate">{c.name}</div>
+                  <div className="text-xs text-muted truncate" dir="ltr">
+                    {c.email}
+                  </div>
+                </div>
+              </div>
+              <Button variant="outline" size="sm" onClick={() => setConfirming(c)}>
+                {t('training.returnAction')}
+              </Button>
+            </div>
+          ))}
+        </div>
+      )}
 
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(11);
-  doc.text(`Name: ${name}`, 20, y); y += 8;
-  doc.text(`Email: ${email}`, 20, y); y += 8;
-  doc.text(`Password: ${password}`, 20, y); y += 16;
-
-  doc.setFontSize(10);
-  doc.setTextColor(120, 120, 120);
-  doc.text('Please log in and change your password after first login.', 20, y); y += 8;
-  doc.text('Login URL: ' + (typeof window !== 'undefined' ? window.location.origin + '/login' : '/login'), 20, y);
-
-  // Footer bar
-  const pageH = doc.internal.pageSize.getHeight();
-  doc.setFillColor(193, 155, 74);
-  doc.rect(0, pageH - 12, pageW, 12, 'F');
-
-  doc.save(`GCMC-Credentials-${name.replace(/\s+/g, '-')}.pdf`);
+      <ConfirmDialog
+        open={!!confirming}
+        onClose={() => setConfirming(null)}
+        onConfirm={() => confirming && sendBack.mutate(confirming.id)}
+        title={t('training.returnTitle')}
+        body={t('training.returnConfirm')}
+        confirmLabel={t('training.returnAction')}
+        loading={sendBack.isPending}
+      />
+    </Modal>
+  );
 }
 
 function PromoteModal({
