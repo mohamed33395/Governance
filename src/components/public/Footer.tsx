@@ -29,6 +29,7 @@ const COMPANY_LINKS = [
   { href: "/join", key: "join" },
   { href: "/contact", key: "contact" },
   { href: "/consultants", key: "bookConsultation" },
+  { href: "/privacy-policy", key: "privacyPolicy" },
 ] as const;
 
 const PHONES = [
