@@ -2027,6 +2027,75 @@ export const translations: Record<Lang, Record<string, string>> = {
     testimonial1Init: "م.ر",
     testimonial2Init: "ن.ع",
     testimonial3Init: "ف.ح",
+
+    // ===== privacy policy =====
+    privacyPolicy: "سياسة الخصوصية",
+    privacyEyebrow: "مستند قانوني",
+    privacyUpdated: "آخر تحديث: 15 ديسمبر 2026",
+    privacyToc: "محتويات الصفحة",
+    privacyS1Title: "مقدمة",
+    privacyS1P1:
+      "توضّح سياسة الخصوصية هذه كيف يتعامل مكتب المتخصصون في الحوكمة والامتثال للاستشارات الإدارية («المكتب» أو «نحن») مع البيانات الشخصية لمستخدمي موقعه الإلكتروني وخدمات الحجز ولوحتي العملاء والإدارة، وذلك بما يتوافق مع نظام حماية البيانات الشخصية في المملكة العربية السعودية ولائحته التنفيذية.",
+    privacyS1P2:
+      "باستخدامك الموقع أو إنشاء حساب أو حجز استشارة، فإنك تقر باطلاعك على هذه السياسة. وإذا كنت لا توافق على أحكامها، يُرجى التوقف عن استخدام المنصة.",
+    privacyS2Title: "البيانات التي نجمعها",
+    privacyS2P1: "نجمع البيانات التي تقدمها لنا مباشرة والبيانات الناتجة عن استخدامك للمنصة، وتشمل:",
+    privacyS2Li1: "بيانات الحساب والتواصل: الاسم، البريد الإلكتروني، رقم الجوال، وكلمة المرور.",
+    privacyS2Li2:
+      "بيانات الحجز: الباقة المختارة، المستشار، تاريخ الموعد ووقته، موقع الاستشارة، والملاحظات التي تدخلها.",
+    privacyS2Li3: "بيانات الملف الشخصي: الصورة الشخصية وتفضيلات اللغة.",
+    privacyS2Li4: "الملفات التي تُرفع عبر المنصة مثل التقارير والمرفقات.",
+    privacyS2Li5: "بيانات النماذج والطلبات: ما ترسله عبر نماذج الانضمام والتواصل.",
+    privacyS2Li6:
+      "بيانات الدفع: تُعالَج عمليات الدفع عبر بوابة دفع خارجية (Moyasar)، ولا تصل بيانات البطاقة إلى خوادمنا.",
+    privacyS2Li7:
+      "بيانات تقنية: نوع المتصفح والجهاز واللغة المفضلة، وتُسجَّل تلقائياً لتشغيل الخدمة وتحسينها.",
+    privacyS3Title: "كيف نستخدم بياناتك",
+    privacyS3P1: "نستخدم البيانات التي نجمعها للأغراض التالية:",
+    privacyS3Li1: "إنشاء حسابك وإدارته وتمكين تسجيل الدخول.",
+    privacyS3Li2: "معالجة الحجوزات وتأكيد المواعيد وإدارتها.",
+    privacyS3Li3: "معالجة المدفوعات وتوثيق سجلاتها.",
+    privacyS3Li4: "إعداد التقارير ومشاركتها معك.",
+    privacyS3Li5: "التواصل معك بشأن حجوزاتك وإشعارات الخدمة وطلبات الدعم.",
+    privacyS3Li6: "تحسين المنصة وتطوير خدماتنا.",
+    privacyS3Li7: "الوفاء بالتزاماتنا النظامية والمالية.",
+    privacyS3P2: "لا نستخدم بياناتك لأغراض التسويق لدى أطراف ثالثة.",
+    privacyS4Title: "مشاركة البيانات وإفصاحها",
+    privacyS4P1: "لا نبيع بياناتك الشخصية ولا نؤجرها. وقد نشارك الحد الأدنى اللازم منها مع:",
+    privacyS4Li1: "المستشار المعني بحجزك لتمكينه من تقديم الخدمة.",
+    privacyS4Li2: "مزوّد بوابة الدفع (Moyasar) لإتمام عمليات الدفع.",
+    privacyS4Li3: "مزوّدي الاستضافة والبنية التحتية.",
+    privacyS4Li4: "الجهات النظامية أو القضائية عند وجود التزام قانوني.",
+    privacyS4P2: "لا نشارك بياناتك مع أي طرف آخر إلا بموافقتك أو عند وجود أساس نظامي.",
+    privacyS5Title: "تخزين البيانات وأمنها",
+    privacyS5P1:
+      "تُخزَّن بياناتك على خوادم يديرها فريقنا التقني، وتُطبَّق داخل المنصة ضوابط وصول تستند إلى أدوار المستخدمين وصلاحياتهم.",
+    privacyS6Title: "ملفات تعريف الارتباط وتقنيات التتبع",
+    privacyS6P1:
+      "نستخدم ملفات تعريف الارتباط والتخزين المحلي للأغراض الضرورية لتشغيل المنصة فقط، مثل الحفاظ على جلسة تسجيل الدخول وحفظ اللغة المفضلة.",
+    privacyS7Title: "خدمات طرف ثالث",
+    privacyS7P1:
+      "قد تتضمن المنصة خدمات مقدمة من أطراف ثالثة مثل بوابة الدفع وروابط حسابات التواصل الاجتماعي. تخضع هذه الخدمات لسياسات الخصوصية الخاصة بمزوّديها، ولسنا مسؤولين عن ممارساتهم.",
+    privacyS8Title: "الاحتفاظ بالبيانات",
+    privacyS8P1:
+      "نحتفظ ببياناتك الشخصية ما دام حسابك نشطاً أو بالقدر اللازم لتقديم الخدمة والوفاء بالتزاماتنا النظامية والمالية.",
+    privacyS9Title: "حقوقك وحذف البيانات",
+    privacyS9P1: "وفقاً لنظام حماية البيانات الشخصية السعودي، يحق لك:",
+    privacyS9Li1: "طلب الاطلاع على بياناتك الشخصية والحصول على نسخة منها.",
+    privacyS9Li2: "طلب تصحيح بياناتك أو تحديثها — ويمكنك تحديث بعضها مباشرة من صفحة «الملف الشخصي».",
+    privacyS9Li3: "طلب حذف بياناتك أو إتلافها في الحالات التي يجيزها النظام.",
+    privacyS9Li4: "الاعتراض على معالجة بياناتك أو تقييدها في الحالات النظامية.",
+    privacyS9P2: "لممارسة أي من هذه الحقوق راسلنا عبر البريد الموضح في قسم «تواصل معنا».",
+    privacyS10Title: "خصوصية الأطفال",
+    privacyS10P1:
+      "خدماتنا غير موجهة للأطفال، ولا نجمع عن قصد بيانات شخصية منهم. وإذا علمنا بجمع بيانات لطفل دون موافقة ولي أمره، فسنتخذ خطوات معقولة لحذفها.",
+    privacyS11Title: "التعديلات على هذه السياسة",
+    privacyS11P1:
+      "قد نُحدّث هذه السياسة من وقت لآخر. وسننشر النسخة المحدثة على هذه الصفحة مع تحديث تاريخ «آخر تحديث»، وقد نُشعرك بالتغييرات الجوهرية عبر البريد الإلكتروني أو داخل المنصة.",
+    privacyS12Title: "تواصل معنا",
+    privacyS12P1: "لأي استفسار حول هذه السياسة أو لممارسة حقوقك المتعلقة ببياناتك، يمكنك التواصل معنا عبر:",
+    privacyS12Li1: "البريد الإلكتروني: info@gcmc.sa",
+    privacyS12Li2: "الجوال: +966 55 418 1166",
   },
   en: {
     langAr: "العربية",
@@ -4049,5 +4118,74 @@ export const translations: Record<Lang, Record<string, string>> = {
     testimonial1Init: "M.R",
     testimonial2Init: "N.A",
     testimonial3Init: "F.H",
+
+    // ===== privacy policy =====
+    privacyPolicy: "Privacy Policy",
+    privacyEyebrow: "Legal document",
+    privacyUpdated: "Last updated: December 15, 2026",
+    privacyToc: "On this page",
+    privacyS1Title: "Introduction",
+    privacyS1P1:
+      "This Privacy Policy explains how the Specialists in Governance and Compliance for Management Consultancy office (“the Office”, “we”) handles the personal data of users of its website, booking services, and client and admin portals, in accordance with the Saudi Personal Data Protection Law and its Implementing Regulations.",
+    privacyS1P2:
+      "By using the website, creating an account, or booking a consultation, you acknowledge that you have read this Policy. If you do not agree with its terms, please stop using the platform.",
+    privacyS2Title: "Information We Collect",
+    privacyS2P1: "We collect the data you provide to us directly and the data generated by your use of the platform, including:",
+    privacyS2Li1: "Account and contact data: name, email address, mobile number, and password.",
+    privacyS2Li2:
+      "Booking data: selected package, consultant, appointment date and time, consultation location, and any notes you enter.",
+    privacyS2Li3: "Profile data: profile photo and language preferences.",
+    privacyS2Li4: "Files uploaded through the platform such as reports and attachments.",
+    privacyS2Li5: "Form and request data: what you submit through join and contact forms.",
+    privacyS2Li6:
+      "Payment data: payments are processed by an external payment gateway (Moyasar); card details never reach our servers.",
+    privacyS2Li7:
+      "Technical data: browser and device type and preferred language, recorded automatically to operate and improve the service.",
+    privacyS3Title: "How We Use Your Information",
+    privacyS3P1: "We use the data we collect to:",
+    privacyS3Li1: "Create and manage your account and sign-in.",
+    privacyS3Li2: "Process bookings and confirm and manage appointments.",
+    privacyS3Li3: "Process payments and keep their records.",
+    privacyS3Li4: "Prepare reports and share them with you.",
+    privacyS3Li5: "Communicate with you about bookings, service notifications, and support requests.",
+    privacyS3Li6: "Improve the platform and develop our services.",
+    privacyS3Li7: "Meet our legal and financial obligations.",
+    privacyS3P2: "We do not use your data for third-party marketing purposes.",
+    privacyS4Title: "Information Sharing and Disclosure",
+    privacyS4P1: "We do not sell or rent your personal data. We may share the minimum necessary with:",
+    privacyS4Li1: "The consultant assigned to your booking so they can deliver the service.",
+    privacyS4Li2: "The payment gateway provider (Moyasar) to complete payment transactions.",
+    privacyS4Li3: "Hosting and infrastructure providers.",
+    privacyS4Li4: "Regulatory or judicial authorities where legally required.",
+    privacyS4P2: "We do not share your data with any other party without your consent or a legal basis.",
+    privacyS5Title: "Data Storage and Security",
+    privacyS5P1:
+      "Your data is stored on servers managed by our technical team, and role- and permission-based access controls are enforced inside the platform.",
+    privacyS6Title: "Cookies and Tracking Technologies",
+    privacyS6P1:
+      "We use cookies and local storage only for purposes essential to operating the platform, such as keeping you signed in and remembering your preferred language.",
+    privacyS7Title: "Third-Party Services",
+    privacyS7P1:
+      "The platform may include services provided by third parties such as the payment gateway and social media links. These services are governed by their own providers' privacy policies, and we are not responsible for their practices.",
+    privacyS8Title: "Data Retention",
+    privacyS8P1:
+      "We retain your personal data for as long as your account is active or as needed to provide the service and meet our legal and financial obligations.",
+    privacyS9Title: "User Rights and Data Deletion",
+    privacyS9P1: "Under the Saudi Personal Data Protection Law, you have the right to:",
+    privacyS9Li1: "Request access to your personal data and obtain a copy of it.",
+    privacyS9Li2: "Request correction or update of your data — some of it can be updated directly from your “Profile” page.",
+    privacyS9Li3: "Request deletion or destruction of your data in cases permitted by law.",
+    privacyS9Li4: "Object to or restrict the processing of your data in cases provided by law.",
+    privacyS9P2: "To exercise any of these rights, contact us at the email listed in the “Contact Us” section.",
+    privacyS10Title: "Children's Privacy",
+    privacyS10P1:
+      "Our services are not directed at children, and we do not knowingly collect their personal data. If we learn that we have collected a child's data without a guardian's consent, we will take reasonable steps to delete it.",
+    privacyS11Title: "Changes to This Privacy Policy",
+    privacyS11P1:
+      "We may update this Policy from time to time. We will post the updated version on this page and revise the “Last updated” date, and we may notify you of material changes by email or within the platform.",
+    privacyS12Title: "Contact Information",
+    privacyS12P1: "For any inquiry about this Policy or to exercise your data rights, contact us at:",
+    privacyS12Li1: "Email: info@gcmc.sa",
+    privacyS12Li2: "Mobile: +966 55 418 1166",
   },
 };
